@@ -74,6 +74,9 @@ function MovableElement({
       const finalX = element.x + event.translationX;
       const finalY = element.y + event.translationY;
       runOnJS(onMove)(element.id, finalX, finalY);
+      // Reset translation, alternative for the useEffect reset, but it laggs
+      // translateX.value = 0;
+      // translateY.value = 0;
     });
 
   const animatedStyle = useAnimatedStyle(() => ({
@@ -282,6 +285,7 @@ export default function SketchCanvas() {
 
   return (
     <View style={styles.container}>
+      {/* Gesture Section */}
       <GestureDetector gesture={canvasTapGesture}>
         <View style={styles.canvas}>
           {elements.map((element: any) => (
@@ -296,6 +300,7 @@ export default function SketchCanvas() {
         </View>
       </GestureDetector>
 
+      {/* Toolbar Section */}
       <View style={styles.toolbar}>
         <View style={styles.topRow}>
           <View style={styles.toolButtons}>
@@ -314,6 +319,7 @@ export default function SketchCanvas() {
                 style={[
                   styles.toolButton,
                   selectedTool === tool && styles.selectedTool,
+                  selectedTool === tool && { backgroundColor: selectedColor },
                 ]}
                 onPress={() => setSelectedTool(tool)}
               >
